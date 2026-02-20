@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BKG ANIM</title>
+
+<style>
+body{
+    font-family: Arial, sans-serif;
+    margin:0;
+    padding:0;
+    background: linear-gradient(to right, #1e3c72, #2a5298);
+    color:white;
+}
+
+header{
+    background: blueviolet;
+    padding:20px;
+    text-align:center;
+}
+
+nav{
+    background:#05529e;
+    padding:10px;
+    text-align:center;
+}
+
+nav a{
+    color:white;
+    margin:15px;
+    text-decoration:none;
+    cursor:pointer;
+}
+
+section{
+    padding:40px;
+    text-align:center;
+}
+
+footer{
+    background:red;
+    padding:10px;
+    text-align:center;
+}
+
+button{
+    padding:10px 20px;
+    background:#e73ca5;
+    color:white;
+    border:none;
+    cursor:pointer;
+    margin-top:10px;
+}
+
+button:hover{
+    background:red;
+}
+
+input{
+    padding:8px;
+    margin:5px;
+}
+
+/* Login Box */
+.login-box{
+    display:none;
+    background:white;
+    color:black;
+    padding:20px;
+    width:300px;
+    margin:20px auto;
+    border-radius:10px;
+}
+
+/* Image Preview */
+#preview{
+    margin-top:20px;
+    max-width:300px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>BKG ANIMATION LTD</h1>
+<p>Welcome to my website</p>
+</header>
+
+<nav>
+<a onclick="showHome()">Home</a>
+<a onclick="showLogin()">Login</a>
+<a href="#">Services</a>
+<a href="#">Contact</a>
+</nav>
+
+<section id="home">
+<h2>About Us</h2>
+<p>WE PROVIDE ALL TYPE OF ANIMATION VIDEO.</p>
+
+<h3>Upload Your Image</h3>
+<input type="file" accept="image/*" onchange="previewImage(event)">
+<br>
+<img id="preview">
+</section>
+
+<!-- Login Section -->
+<div class="login-box" id="loginBox">
+<h2>Login</h2>
+<input type="text" placeholder="Enter Username"><br>
+<input type="password" placeholder="Enter Password"><br>
+<button onclick="loginSuccess()">Login</button>
+</div>
+
+<footer>
+<p>© 2026 BKG ANIM | All Rights Reserved</p>
+</footer>
+
+<script>
+function showLogin(){
+    document.getElementById("loginBox").style.display="block";
+    document.getElementById("home").style.display="none";
+}
+
+function showHome(){
+    document.getElementById("loginBox").style.display="none";
+    document.getElementById("home").style.display="block";
+}
+
+function loginSuccess(){
+    alert("Login Successful (Demo Only)");
+}
+
+function previewImage(event){
+    var reader = new FileReader();
+    reader.onload = function(){
+        var output = document.getElementById('preview');
+        output.src = reader.result;
+    }
+    reader.readAsDataURL(event.target.files[0]);
+}
+</script>
+
+</body>
+</html>
